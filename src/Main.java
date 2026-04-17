@@ -1,15 +1,24 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+//        Tree<Integer> tree = new Tree();
+//        tree.insert(10);
+//        tree.insert(7);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        BinarySearchTree tree = new BinarySearchTree();
+
+        Player player01 = new Player("P1", 5);
+        Player player02 = new Player("P2", 10);
+        Player player03 = new Player("P3", 15);
+        Player player04 = new Player("P4", 7);
+
+        tree.insert(player01);
+        tree.insert(player02);
+        tree.insert(player03);
+        tree.insert(player04);
+
+        tree.inOrder();
+
     }
 }
