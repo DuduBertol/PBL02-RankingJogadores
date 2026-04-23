@@ -15,7 +15,6 @@ public class BinarySearchTree {
 
 
 
-
     private Node insert(Node current, Player p) {
         if (current == null){
             current = new Node(p); //AQUI ACONTECE A REAL INSERCAO
@@ -46,7 +45,9 @@ public class BinarySearchTree {
         }
     }
 
+    private void delete(Node current){
 
+    }
 
     /*
     [ X ] public void insert(Jogador j)
