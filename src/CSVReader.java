@@ -18,7 +18,7 @@ public class CSVReader {
                 String[] player = linha.split(csvDivisor);
 
                 System.out.println("Player [name= " + player[0]
-                        + " , level=" + player[1] + "]");
+                        + " , level =" + player[1] + "]");
             }
         }
         catch (FileNotFoundException e) {
