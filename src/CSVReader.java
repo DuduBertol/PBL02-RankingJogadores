@@ -5,20 +5,22 @@ import java.io.IOException;
 
 public class CSVReader {
     public void readCSV(){
-        String arquivoCSV = "players.csv";
+        String arquivoCSV = "src/players.csv";
         BufferedReader br = null;
         String linha = "";
         String csvDivisor = ",";
 
         try {
-
             br = new BufferedReader(new FileReader(arquivoCSV));
+            br.readLine();
+
             while ((linha = br.readLine()) != null) {
+                String[] playerData = linha.split(csvDivisor);
+                String nome = playerData[0];
+                int ranking = Integer.parseInt(playerData[1]);
 
-                String[] player = linha.split(csvDivisor);
-
-                System.out.println("Player [name= " + player[0]
-                        + " , level = " + player[1] + "]");
+                Player p = new Player(nome, ranking);
+                PlayersManager.players.add(p);
             }
         }
         catch (FileNotFoundException e) {
