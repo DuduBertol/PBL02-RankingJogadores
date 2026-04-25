@@ -1,3 +1,5 @@
+package com.example.pbl02rankingjogadores.PBLFiles;
+
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
@@ -5,7 +7,7 @@ import java.io.IOException;
 
 public class CSVReader {
     public void readCSV(){
-        String arquivoCSV = "src/players.csv";
+        String arquivoCSV = "src/main/java/com/example/pbl02rankingjogadores/PBLFiles/players.csv";
         BufferedReader br = null;
         String linha = "";
         String csvDivisor = ",";

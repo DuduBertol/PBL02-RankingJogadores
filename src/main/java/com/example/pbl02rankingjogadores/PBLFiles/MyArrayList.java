@@ -1,3 +1,5 @@
+package com.example.pbl02rankingjogadores.PBLFiles;
+
 import java.util.Arrays;
 
 public class MyArrayList<T>{

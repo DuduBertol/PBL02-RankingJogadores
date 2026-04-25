@@ -1,4 +1,4 @@
-package other;
+package com.example.pbl02rankingjogadores.PBLFiles.other;
 
 public class Tree<T extends Comparable> {
 

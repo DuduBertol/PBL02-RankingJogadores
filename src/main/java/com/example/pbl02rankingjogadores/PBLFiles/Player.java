@@ -1,3 +1,5 @@
+package com.example.pbl02rankingjogadores.PBLFiles;
+
 public class Player {
     private String nickname;
     private int ranking;

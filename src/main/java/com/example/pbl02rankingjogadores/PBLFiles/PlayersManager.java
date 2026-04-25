@@ -1,3 +1,5 @@
+package com.example.pbl02rankingjogadores.PBLFiles;
+
 public class PlayersManager {
     public static MyArrayList<Player> players = new MyArrayList<Player>();
 

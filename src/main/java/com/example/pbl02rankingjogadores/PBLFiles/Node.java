@@ -1,3 +1,4 @@
+package com.example.pbl02rankingjogadores.PBLFiles;
 
 public class Node {
     private Player player;
