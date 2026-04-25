@@ -2,23 +2,16 @@
 
 public class Main {
     public static void main(String[] args) {
-//        Tree<Integer> tree = new Tree();
-//        tree.insert(10);
-//        tree.insert(7);
-
         BinarySearchTree tree = new BinarySearchTree();
+        CSVReader reader = new CSVReader();
+        reader.readCSV();
 
-        Player player01 = new Player("P1", 5);
-        Player player02 = new Player("P2", 10);
-        Player player03 = new Player("P3", 15);
-        Player player04 = new Player("P4", 7);
+        tree.populate();
 
-        tree.insert(player01);
-        tree.insert(player02);
-        tree.insert(player03);
-        tree.insert(player04);
+        System.out.println(tree.search("TiltProof"));
+        System.out.println(tree.search("Dudu"));
 
-        tree.inOrder();
-
+        System.out.println(tree.remove("TiltProof"));
+        System.out.println(tree.remove("Dudu"));
     }
 }
