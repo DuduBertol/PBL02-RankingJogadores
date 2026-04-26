@@ -22,21 +22,16 @@ public class BinarySearchTree {
 
     public void insert(Player p) {
         root = insert(root, p);
-        //root sempre vai receber root
-        //(a ref começa sempre na root, e vai descendo)
-        //a partir disso (nos nodes abaixo na árvore) quem faz o trabalho é a recursão
     }
 
     private Node insert(Node current, Player p) {
         if (current == null){
-            current = new Node(p); //AQUI ACONTECE A REAL INSERCAO
+            current = new Node(p);
         } else {
 
-            //valor > atual = DIREITA
             if (p.getRanking() > current.getPlayer().getRanking()) {
                 current.setRight(insert(current.getRight(), p));
             }
-            //valor <= atual = ESQUERDA
             else {
                 current.setLeft(insert(current.getLeft(), p));
             }
@@ -58,9 +53,9 @@ public class BinarySearchTree {
 
         int currentRanking = current.getPlayer().getRanking();
 
-        if (ranking > currentRanking) { //valor > atual = DIREITA
+        if (ranking > currentRanking) {
             return search(current.getRight(), ranking);
-        } else if (ranking < currentRanking) { //valor <= atual = ESQUERDA
+        } else if (ranking < currentRanking) {
             return search(current.getLeft(), ranking);
         } else {
             return current;
@@ -92,47 +87,26 @@ public class BinarySearchTree {
 
         int currentRanking = current.getPlayer().getRanking();
 
-        if (ranking > currentRanking) { //valor > atual = DIREITA
+        if (ranking > currentRanking) {
             current.setRight(remove(current.getRight(), ranking, name));
-        } else if (ranking < currentRanking) { //valor < atual = ESQUERDA
+        } else if (ranking < currentRanking) {
             current.setLeft(remove(current.getLeft(), ranking, name));
         } else {
             if (current.getPlayer().getNickname().equals(name)) {
-                if (current.getLeft() == null) { //nao achei esquerda, só tem direita
+                if (current.getLeft() == null) {
                     return current.getRight();
-                } else if (current.getRight() == null) { //nao achei direita, só tem esquerda
+                } else if (current.getRight() == null) {
                     return current.getLeft();
                 }
-
 
                 Node successor = getMin(current.getRight());
                 current.setPlayer(successor.getPlayer());
 
-                // Remove o nó sucessor original da subárvore direita
                 current.setRight(remove(current.getRight(), successor.getPlayer().getRanking(), successor.getPlayer().getNickname()));
-                //é o menor entre os maiores que o Root, sendo assim não precisamos checar o left (vai ser sempre nulo)
             } else {
                 current.setLeft(remove(current.getLeft(), ranking, name));
             }
         }
-//        } else { //achei o nó
-//            // Caso 1 e Caso 2: Nó com apenas um filho ou nenhum
-//            if (current.getLeft() == null) { //nao achei esquerda, só tem direita
-//                return current.getRight();
-//            } else if (current.getRight() == null) { //nao achei direita, só tem esquerda
-//                return current.getLeft();
-//            }
-//
-//            // Caso 3: Nó com dois filhos
-//            // Busca o menor nó da subárvore à direita (o sucessor)
-//            //successor = o menor numero entre os maiores que o removido
-//            Node successor = getMin(current.getRight());
-//            current.setPlayer(successor.getPlayer());
-//
-//            // Remove o nó sucessor original da subárvore direita
-//            current.setRight(remove(current.getRight(), successor.getPlayer().getRanking()));
-//            //é o menor entre os maiores que o Root, sendo assim não precisamos checar o left (vai ser sempre nulo)
-//        }
 
         return current;
     }
@@ -149,7 +123,6 @@ public class BinarySearchTree {
         }
     }
 
-    // Metodo auxiliar para o Caso 3: Encontra o menor nó de uma subárvore
     private Node getMin(Node current) {
         while (current.getLeft() != null) {
             current = current.getLeft();
@@ -168,14 +141,4 @@ public class BinarySearchTree {
     public int getHeight(){
         return getHeight(root);
     }
-
-    /*
-    [ X ] public void insert(Jogador j)
-    [   ] public bool search(String name)
-    [   ] public Player remove(String name)
-    [ X ] private Node insert(Node current, Jogador j)
-    [   ] private Node search(Node current, String name)
-    [   ] private Node remove(Node current, String name)
-    [ X  ] public void inOrder() -> Opcional
-     */
 }

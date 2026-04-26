@@ -123,9 +123,6 @@ public class TreeVisualizer extends Application {
         vbox.getChildren().add(hbox);
         vbox.getChildren().add(canvas);
 
-//        Group root = new Group();
-//        root.getChildren().add(canvas);
-
         Scene scene = new Scene(vbox, canvasWidth, canvasHeight);
         primaryStage.setScene(scene);
         primaryStage.show();
