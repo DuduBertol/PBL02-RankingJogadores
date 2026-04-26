@@ -1,5 +1,7 @@
 package com.example.pbl02rankingjogadores.PBLFiles;
 
+import static com.example.pbl02rankingjogadores.PBLFiles.PlayersManager.players;
+
 public class BinarySearchTree {
 
     private Node root;
@@ -9,9 +11,11 @@ public class BinarySearchTree {
         this.root = null;
     }
 
+    public Node getRoot(){return root;}
+
     public void populate(){
-        for(int i = 0; i < PlayersManager.players.size(); i++) {
-            Player p = PlayersManager.players.get(i);
+        for(int i = 0; i < players.size(); i++) {
+            Player p = players.get(i);
             insert(p);
         }
     }
@@ -70,40 +74,65 @@ public class BinarySearchTree {
         if (nodeToRemove == null){ return null;}
 
         Player savedPlayer = nodeToRemove.getPlayer();
-        root = remove(root, rank);
+        root = remove(root, rank, name);
+
+        for (int i = 0; i < PlayersManager.players.size(); i++) {
+            Player p = PlayersManager.players.get(i);
+            if (name.equals(p.getNickname())) {
+                PlayersManager.players.remove(p);
+            }
+        }
         return savedPlayer;
     }
 
-    private Node remove(Node current, int ranking) {
+    private Node remove(Node current, int ranking, String name) {
         if (current == null){
-            return null; //Não achou o nó
+            return null;
         }
 
         int currentRanking = current.getPlayer().getRanking();
 
-
         if (ranking > currentRanking) { //valor > atual = DIREITA
-            current.setRight(remove(current.getRight(), ranking));
+            current.setRight(remove(current.getRight(), ranking, name));
         } else if (ranking < currentRanking) { //valor < atual = ESQUERDA
-            current.setLeft(remove(current.getLeft(), ranking));
-        } else { //achei o nó
-            // Caso 1 e Caso 2: Nó com apenas um filho ou nenhum
-            if (current.getLeft() == null) { //nao achei esquerda, só tem direita
-                return current.getRight();
-            } else if (current.getRight() == null) { //nao achei direita, só tem esquerda
-                return current.getLeft();
+            current.setLeft(remove(current.getLeft(), ranking, name));
+        } else {
+            if (current.getPlayer().getNickname().equals(name)) {
+                if (current.getLeft() == null) { //nao achei esquerda, só tem direita
+                    return current.getRight();
+                } else if (current.getRight() == null) { //nao achei direita, só tem esquerda
+                    return current.getLeft();
+                }
+
+
+                Node successor = getMin(current.getRight());
+                current.setPlayer(successor.getPlayer());
+
+                // Remove o nó sucessor original da subárvore direita
+                current.setRight(remove(current.getRight(), successor.getPlayer().getRanking(), successor.getPlayer().getNickname()));
+                //é o menor entre os maiores que o Root, sendo assim não precisamos checar o left (vai ser sempre nulo)
+            } else {
+                current.setLeft(remove(current.getLeft(), ranking, name));
             }
-
-            // Caso 3: Nó com dois filhos
-            // Busca o menor nó da subárvore à direita (o sucessor)
-            //successor = o menor numero entre os maiores que o removido
-            Node successor = getMin(current.getRight());
-            current.setPlayer(successor.getPlayer());
-
-            // Remove o nó sucessor original da subárvore direita
-            current.setRight(remove(current.getRight(), successor.getPlayer().getRanking()));
-            //é o menor entre os maiores que o Root, sendo assim não precisamos checar o left (vai ser sempre nulo)
         }
+//        } else { //achei o nó
+//            // Caso 1 e Caso 2: Nó com apenas um filho ou nenhum
+//            if (current.getLeft() == null) { //nao achei esquerda, só tem direita
+//                return current.getRight();
+//            } else if (current.getRight() == null) { //nao achei direita, só tem esquerda
+//                return current.getLeft();
+//            }
+//
+//            // Caso 3: Nó com dois filhos
+//            // Busca o menor nó da subárvore à direita (o sucessor)
+//            //successor = o menor numero entre os maiores que o removido
+//            Node successor = getMin(current.getRight());
+//            current.setPlayer(successor.getPlayer());
+//
+//            // Remove o nó sucessor original da subárvore direita
+//            current.setRight(remove(current.getRight(), successor.getPlayer().getRanking()));
+//            //é o menor entre os maiores que o Root, sendo assim não precisamos checar o left (vai ser sempre nulo)
+//        }
 
         return current;
     }
@@ -126,6 +155,18 @@ public class BinarySearchTree {
             current = current.getLeft();
         }
         return current;
+    }
+
+    private int getHeight(Node root) {
+        if (root == null) {
+            return 0;
+        } else {
+            return 1 + Math.max(getHeight(root.getLeft()), getHeight(root.getRight()));
+        }
+    }
+
+    public int getHeight(){
+        return getHeight(root);
     }
 
     /*
