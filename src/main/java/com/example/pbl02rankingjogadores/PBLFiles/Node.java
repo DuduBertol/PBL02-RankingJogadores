@@ -4,11 +4,13 @@ public class Node {
     private Player player;
     private Node left;
     private Node right;
+    private Node root;
 
     public Node(Player player) {
         this.player = player;
         this.left = null;
         this.right = null;
+        this.root = root;
     }
 
     public Player getPlayer() {
@@ -34,4 +36,8 @@ public class Node {
     public void setRight(Node right) {
         this.right = right;
     }
+
+    public Node getRoot(){return root;}
+
+    public void setRoot(Node root){this.root = root;}
 }
